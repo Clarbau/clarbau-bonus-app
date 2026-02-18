@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  name          String
+  email         String   @unique
+  password      String
+  role          String   // "GESCHAEFTSFUEHRER" oder "BAULEITER"
+  hireDate      DateTime
+  terminationDate DateTime?
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  financials    Financial[]
+}
+
+model Financial {
+  id                 Int      @id @default(autoincrement())
+  year               Int
+  monthlySalary      Float
+  revenue            Float
+  contributionMargin Float
+
+  riskPercent        Float
+  profitPercent      Float
+  reservePercent     Float
+  fluctuationPercent Float
+
+  targetProfit       Float
+  bonusPercent       Float
+
+  userId             Int
+  user               User     @relation(fields: [userId], references: [id])
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
